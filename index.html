@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <section id="view-welcome" class="view" hidden>
+    <p class="eyebrow">Sesi Latihan</p>
+    <h1 id="w-title"></h1>
+    <p class="lead" id="w-desc"></p>
+    <dl class="meta">
+      <div><dt>Total soal tersedia</dt><dd id="w-count"></dd></div>
+      <div><dt>Sesi gabungan acak</dt><dd id="w-time"></dd></div>
+    </dl>
+    <h3 class="competency-heading">Pilih kompetensi</h3>
+    <p class="note">Pilih kompetensi untuk menjawab semua soal di dalamnya. Soal dan pilihan jawaban diacak setiap sesi baru. Pembahasan tersedia setelah sesi selesai.</p>
+    <div id="w-competencies" class="competencies"></div>
+    <div class="actions">
+      <button class="btn primary" id="btn-start">Mulai Sesi Gabungan</button>
+      <button class="btn" id="btn-resume" hidden>Lanjutkan Sesi</button>
+    </div>
+    <div class="history" id="w-history"></div>
+  </section>
+
+  <section id="view-quiz" class="view" hidden>
+    <div class="topbar">
+      <span id="q-counter"></span>
+      <span id="q-answered"></span>
+    </div>
+    <div class="progress"><div id="q-bar"></div></div>
+    <h2 id="q-text"></h2>
+    <div id="q-options" class="options" role="group" aria-label="Pilihan jawaban"></div>
+    <div class="actions between">
+      <button class="btn" id="btn-prev">Sebelumnya</button>
+      <button class="btn" id="btn-quiz-home">Beranda</button>
+      <button class="btn primary" id="btn-next">Selanjutnya</button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view" hidden>
+    <p class="eyebrow">Hasil Sesi</p>
+    <div class="score"><span id="r-score"></span></div>
+    <dl class="stats">
+      <div><dt>Total soal</dt><dd id="r-total"></dd></div>
+      <div class="ok"><dt>Benar</dt><dd id="r-correct"></dd></div>
+      <div class="bad"><dt>Salah</dt><dd id="r-wrong"></dd></div>
+      <div class="skip"><dt>Tidak dijawab</dt><dd id="r-skip"></dd></div>
+    </dl>
+    <div class="actions">
+      <button class="btn primary" id="btn-new">Mulai Sesi Baru</button>
+      <button class="btn" id="btn-home">Beranda</button>
+    </div>
+    <h3>Review Answers</h3>
+    <div id="r-review" class="review"></div>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h3 id="m-title">Selesaikan sesi?</h3>
+    <p id="m-text"></p>
+    <div class="actions">
+      <button class="btn" id="m-cancel">Kembali</button>
+      <button class="btn primary" id="m-ok">Ya, Selesaikan</button>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
